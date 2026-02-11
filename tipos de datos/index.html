@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pregunta importante 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #d63384;
+    }
+
+    button {
+        margin: 10px;
+        padding: 15px 25px;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    #si {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #no {
+        background: #6c757d;
+        color: white;
+        position: absolute;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-800px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="texto">¿Quieres salir conmigo? 💖</h1>
+    <button id="si">Sí 💕</button>
+    <button id="no">No 😢</button>
+</div>
+
+<script>
+const botonNo = document.getElementById("no");
+const botonSi = document.getElementById("si");
+const texto = document.getElementById("texto");
+
+botonNo.addEventListener("mouseover", () => {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+
+    const frases = [
+        "¿Segura? 😏",
+        "Intenta otra vez 😂",
+        "Ese botón no sirve 😌",
+        "No seas tímida 💕",
+        "JAJAJA 😆"
+    ];
+
+    texto.innerText = frases[Math.floor(Math.random() * frases.length)];
+});
+
+botonSi.addEventListener("click", () => {
+    texto.innerText = "¡Sabía que dirías que sí! ❤️🥰";
+
+    for(let i=0; i<30; i++){
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }
+});
+</script>
+
+</body>
+</html>

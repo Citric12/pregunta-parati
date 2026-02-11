@@ -1,0 +1,28 @@
+import tkinter as tk
+import random
+
+def mover_boton(event):
+    nuevo_x = random.randint(0, 300)
+    nuevo_y = random.randint(0, 200)
+    boton_no.place(x=nuevo_x, y=nuevo_y)
+
+def respuesta_si():
+    etiqueta.config(text="¡Sabía que dirías que sí! ❤️")
+
+ventana = tk.Tk()
+ventana.title("Pregunta importante")
+ventana.geometry("400x300")
+
+etiqueta = tk.Label(ventana, text="¿Quieres salir conmigo?", font=("Arial", 14))
+etiqueta.pack(pady=30)
+
+boton_si = tk.Button(ventana, text="Sí", font=("Arial", 12), command=respuesta_si)
+boton_si.place(x=100, y=150)
+
+boton_no = tk.Button(ventana, text="No", font=("Arial", 12))
+boton_no.place(x=220, y=150)
+
+# Cuando el mouse toca el botón "No", se mueve
+boton_no.bind("<Enter>", mover_boton)
+
+ventana.mainloop()
